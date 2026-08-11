@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LKPD Digital - Unit 1 Narrative Text - Legend</title>
+<style>
+:root{--primary:#174a7c;--secondary:#eaf3fb;--accent:#f4b942;--text:#1f2937;--muted:#64748b;--white:#fff;--border:#d9e2ec;--success:#166534}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f4f7fb;color:var(--text);line-height:1.6}
+header{background:linear-gradient(135deg,#174a7c,#2878b5);color:white;padding:28px 18px;text-align:center}
+header h1{margin:0 0 6px;font-size:28px}
+header p{margin:4px 0}
+.container{max-width:950px;margin:24px auto;padding:0 16px}
+.card{background:white;border:1px solid var(--border);border-radius:16px;padding:22px;margin-bottom:20px;box-shadow:0 4px 14px rgba(23,74,124,.07)}
+h2{color:var(--primary);margin-top:0;border-bottom:2px solid var(--secondary);padding-bottom:8px}
+h3{color:var(--primary)}
+.badge{display:inline-block;background:var(--secondary);color:var(--primary);padding:5px 10px;border-radius:20px;font-size:13px;margin:3px}
+.notice{background:#fff8e6;border-left:5px solid var(--accent);padding:12px 15px;border-radius:8px}
+.text{background:#fbfdff;border:1px solid var(--border);padding:18px;border-radius:12px}
+.text p{margin:0 0 14px}
+button{border:0;border-radius:9px;padding:10px 15px;cursor:pointer;font-weight:600;background:var(--primary);color:white;margin:4px}
+button.secondary{background:#64748b}
+button.success{background:#15803d}
+button.warning{background:#b45309}
+button.small{padding:7px 10px;font-size:13px}
+textarea,input[type=text]{width:100%;padding:11px;border:1px solid #b8c6d5;border-radius:8px;font:inherit;margin:6px 0 12px}
+textarea{min-height:75px;resize:vertical}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+table{width:100%;border-collapse:collapse;margin:10px 0}
+th,td{border:1px solid var(--border);padding:9px;text-align:left;vertical-align:top}
+th{background:var(--secondary);color:var(--primary)}
+.option{display:block;margin:8px 0;padding:8px;border:1px solid var(--border);border-radius:8px}
+.vocab{background:#f8fafc;border-radius:10px;padding:12px;margin-top:12px}
+.progress-wrap{position:sticky;top:0;z-index:10;background:white;border-bottom:1px solid var(--border);padding:10px}
+.progress{height:9px;background:#e2e8f0;border-radius:20px;overflow:hidden}
+.progress-bar{height:100%;width:0;background:#174a7c;transition:.3s}
+.score{font-size:22px;font-weight:bold;color:var(--success)}
+footer{text-align:center;color:var(--muted);padding:30px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}header h1{font-size:23px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>LKPD DIGITAL — UNIT 1</h1>
+  <p><strong>Narrative Text: Legend</strong></p>
+  <p>Meeting 2 — Analyzing & Interpreting</p>
+  <span class="badge">Fase F / XI SMK</span>
+  <span class="badge">4 JP</span>
+  <span class="badge">MOT → JCOT</span>
+</header>
+
+<div class="progress-wrap">
+  <div class="container" style="margin:0 auto;padding:0">
+    <strong>Learning Progress</strong>
+    <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+  </div>
+</div>
+
+<main class="container">
+<section class="card">
+<h2>👤 Student Information</h2>
+<div class="grid">
+<div><label>Name</label><input id="studentName" type="text" placeholder="Type your name"></div>
+<div><label>Class</label><input id="studentClass" type="text" placeholder="Example: XI TKJ 1"></div>
+</div>
+<div class="notice">💡 <strong>English First:</strong> Try to understand the English text first. If you need help, use the vocabulary support or your browser's Translate feature.</div>
+</section>
+
+<section class="card">
+<h2>🎯 Learning Objectives</h2>
+<p>By the end of this lesson, you can:</p>
+<ul>
+<li>analyze the relationship between characters, conflict, and events;</li>
+<li>make an inference using evidence from the text;</li>
+<li>identify language features in a narrative;</li>
+<li>evaluate a character's action and the message of the story.</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>🔮 Activity 1 — Look & Predict</h2>
+<h3>The Legend of Banyuwangi</h3>
+<p>What do you think the story is about?</p>
+<textarea id="a1" placeholder="Write your prediction..."></textarea>
+<p>What kind of story do you expect?</p>
+<label class="option"><input type="radio" name="genre" value="Love story"> Love story</label>
+<label class="option"><input type="radio" name="genre" value="Family conflict"> Family conflict</label>
+<label class="option"><input type="radio" name="genre" value="Adventure"> Adventure</label>
+<label class="option"><input type="radio" name="genre" value="War"> War</label>
+</section>
+
+<section class="card">
+<h2>📖 Model Text — The Legend of Banyuwangi</h2>
+<div class="notice">🔊 Select a paragraph and use <strong>Read Aloud</strong> if you want pronunciation support. You can also use Chrome's page Translate when necessary.</div>
+<br>
+<button class="small" onclick="speakText()">🔊 Read Aloud</button>
+<button class="small secondary" onclick="speechSynthesis.cancel()">⏹ Stop</button>
+<div class="text" id="story">
+<p>Long ago, in East Java, there lived a kind and beautiful woman named Surati. She was married to a man named Raden Banterang, a brave prince who ruled a small kingdom.</p>
+<p>Surati and Raden Banterang loved each other and lived happily. However, one day, Raden Banterang was hunting in the forest when he met a man who warned him about an enemy who wanted to attack his kingdom.</p>
+<p>The man told Raden Banterang that the enemy was hiding near the forest. He also said that the enemy had a connection with Surati.</p>
+<p>Raden Banterang became suspicious of his wife. He returned to the palace and asked Surati about her past.</p>
+<p>Surati explained that she had once been separated from her family because of a war. She said that she had never wanted to hurt Raden Banterang or his kingdom.</p>
+<p>However, Raden Banterang did not believe her.</p>
+<p>He took Surati to a river and accused her of betraying him. Surati was very sad. She knew that she had done nothing wrong.</p>
+<p>Surati told Raden Banterang that if she was truly guilty, the river water would remain dirty after she died. However, if she was innocent, the river water would become clear and smell sweet.</p>
+<p>Raden Banterang did not listen to her. Surati fell into the river.</p>
+<p>Suddenly, the river water became clear and smelled beautiful.</p>
+<p>Raden Banterang realized that Surati had told the truth. He regretted his decision, but it was too late.</p>
+<p>According to the legend, the river was then called <strong>Banyuwangi</strong>, which means “fragrant water.”</p>
+</div>
+<div class="vocab">
+<strong>💡 Vocabulary Help</strong><br>
+suspicious = curiga &nbsp; | &nbsp;
+betray = mengkhianati &nbsp; | &nbsp;
+guilty = bersalah &nbsp; | &nbsp;
+innocent = tidak bersalah &nbsp; | &nbsp;
+regret = menyesal &nbsp; | &nbsp;
+fragrant = harum
+</div>
+</section>
+
+<section class="card">
+<h2>🔎 Activity 2 — Understand the Conflict</h2>
+<label>Who are the main characters?</label>
+<textarea id="a2a"></textarea>
+<label>What was the main conflict?</label>
+<textarea id="a2b"></textarea>
+<label>What caused the conflict?</label>
+<textarea id="a2c"></textarea>
+<label>How was the conflict resolved?</label>
+<textarea id="a2d"></textarea>
+</section>
+
+<section class="card">
+<h2>🧠 Activity 3 — Evidence & Inference</h2>
+<p><strong>Remember:</strong> Inference = Clue + Thinking.</p>
+<table>
+<tr><th>Question</th><th>Your Inference</th><th>Evidence from the Text</th></tr>
+<tr><td>Why did Raden Banterang become suspicious?</td><td><textarea id="a3a"></textarea></td><td><textarea id="a3b"></textarea></td></tr>
+<tr><td>Why did Surati feel sad?</td><td><textarea id="a3c"></textarea></td><td><textarea id="a3d"></textarea></td></tr>
+<tr><td>What can we infer about Surati's character?</td><td><textarea id="a3e"></textarea></td><td><textarea id="a3f"></textarea></td></tr>
+</table>
+</section>
+
+<section class="card">
+<h2>👤 Activity 4 — Character & Message</h2>
+<p>Choose one character:</p>
+<label class="option"><input type="radio" name="character" value="Surati"> Surati</label>
+<label class="option"><input type="radio" name="character" value="Raden Banterang"> Raden Banterang</label>
+<label>The character is...</label>
+<textarea id="a4a"></textarea>
+<label>One important action was...</label>
+<textarea id="a4b"></textarea>
+<label>Was the action right, wrong, or understandable but problematic? Explain.</label>
+<textarea id="a4c"></textarea>
+<label>Evidence from the story:</label>
+<textarea id="a4d"></textarea>
+<label>What is the main message of the legend?</label>
+<textarea id="a4e"></textarea>
+</section>
+
+<section class="card">
+<h2>🔤 Activity 5 — Language in Context</h2>
+<p>Find five past-tense verbs from the story.</p>
+<table>
+<tr><th>Past Verb</th><th>Base Form</th></tr>
+<tr><td><input id="v1"></td><td><input id="b1"></td></tr>
+<tr><td><input id="v2"></td><td><input id="b2"></td></tr>
+<tr><td><input id="v3"></td><td><input id="b3"></td></tr>
+<tr><td><input id="v4"></td><td><input id="b4"></td></tr>
+<tr><td><input id="v5"></td><td><input id="b5"></td></tr>
+</table>
+<label>Find three time connectives.</label>
+<textarea id="a5b" placeholder="Example: one day, suddenly, however..."></textarea>
+<label>Why are past-tense verbs and time connectives important in a narrative?</label>
+<textarea id="a5c"></textarea>
+</section>
+
+<section class="card">
+<h2>👥 JCOT — Think, Pair, Build</h2>
+<p>Imagine you are Raden Banterang before he makes his decision. What should he do?</p>
+<label class="option"><input type="radio" name="decision" value="Ask Surati and listen"> Ask Surati and listen to her explanation.</label>
+<label class="option"><input type="radio" name="decision" value="Find more evidence"> Find more evidence.</label>
+<label class="option"><input type="radio" name="decision" value="Believe the warning immediately"> Believe the warning immediately.</label>
+<label>We think Raden Banterang should...</label>
+<textarea id="jc1"></textarea>
+<label>because...</label>
+<textarea id="jc2"></textarea>
+<label>The evidence from the story is...</label>
+<textarea id="jc3"></textarea>
+</section>
+
+<section class="card">
+<h2>📝 Individual Assessment — Meeting 2</h2>
+<div class="notice"><strong>Important:</strong> Complete this section independently. Try not to use Translate. This helps your teacher measure your English comprehension.</div>
+
+<label><strong>1. What was the main conflict?</strong></label>
+<textarea id="q1"></textarea>
+
+<label><strong>2. Why did Raden Banterang become suspicious of Surati?</strong></label>
+<textarea id="q2"></textarea>
+
+<label><strong>3. What can you infer about Surati's character? Give evidence.</strong></label>
+<textarea id="q3"></textarea>
+
+<label><strong>4. Was Raden Banterang's decision fair? Why?</strong></label>
+<textarea id="q4"></textarea>
+
+<label><strong>5. What is the main message of the legend?</strong></label>
+<textarea id="q5"></textarea>
+
+<label><strong>6. Write two past-tense verbs and one time connective from the text.</strong></label>
+<textarea id="q6"></textarea>
+
+<label><strong>7. Complete: If Raden Banterang had listened to Surati, ...</strong></label>
+<textarea id="q7"></textarea>
+
+<label><strong>8. What can this legend teach us about making decisions? Write 3–4 sentences.</strong></label>
+<textarea id="q8" style="min-height:120px"></textarea>
+
+<button class="success" onclick="submitAssessment()">Submit Assessment</button>
+<div id="assessmentResult"></div>
+</section>
+
+<section class="card">
+<h2>🎫 Reflection</h2>
+<label>Today I learned that...</label>
+<textarea id="r1"></textarea>
+<label>The most difficult part was...</label>
+<textarea id="r2"></textarea>
+<label>I can now...</label>
+<textarea id="r3"></textarea>
+<button onclick="saveProgress()">💾 Save My Progress</button>
+<button class="secondary" onclick="clearProgress()">Reset</button>
+<p id="saveMessage"></p>
+</section>
+</main>
+
+<footer>
+Digital LKPD — Unit 1 Narrative Text | Meeting 2<br>
+Designed for classroom learning and formative assessment.
+</footer>
+
+<script>
+const ids = ['studentName','studentClass','a1','a2a','a2b','a2c','a2d','a3a','a3b','a3c','a3d','a3e','a3f','a4a','a4b','a4c','a4d','a4e','v1','b1','v2','b2','v3','b3','v4','b4','v5','b5','a5b','a5c','jc1','jc2','jc3','q1','q2','q3','q4','q5','q6','q7','q8','r1','r2','r3'];
+function saveProgress(){
+  const data={};
+  ids.forEach(id=>{const e=document.getElementById(id); if(e) data[id]=e.value;});
+  ['genre','character','decision'].forEach(name=>{
+    const e=document.querySelector('input[name="'+name+'"]:checked'); data[name]=e?e.value:'';
+  });
+  localStorage.setItem('lkpd_banyuwangi_m2',JSON.stringify(data));
+  document.getElementById('saveMessage').textContent='✓ Progress saved on this device.';
+  updateProgress();
+}
+function loadProgress(){
+  const raw=localStorage.getItem('lkpd_banyuwangi_m2'); if(!raw)return;
+  const data=JSON.parse(raw);
+  ids.forEach(id=>{const e=document.getElementById(id); if(e && data[id]!==undefined)e.value=data[id];});
+  ['genre','character','decision'].forEach(name=>{
+    const e=document.querySelector('input[name="'+name+'"][value="'+CSS.escape(data[name]||'')+'"]'); if(e)e.checked=true;
+  });
+}
+function clearProgress(){
+  if(confirm('Reset all saved answers on this device?')){
+    localStorage.removeItem('lkpd_banyuwangi_m2'); location.reload();
+  }
+}
+function speakText(){
+  const text=document.getElementById('story').innerText;
+  const u=new SpeechSynthesisUtterance(text); u.lang='en-US'; u.rate=.85; speechSynthesis.speak(u);
+}
+function updateProgress(){
+  let total=ids.length, done=0;
+  ids.forEach(id=>{const e=document.getElementById(id);if(e&&e.value.trim())done++;});
+  const radios=['genre','character','decision'];
+  radios.forEach(n=>{if(document.querySelector('input[name="'+n+'"]:checked'))done++; total++;});
+  document.getElementById('progressBar').style.width=Math.round(done/total*100)+'%';
+}
+function submitAssessment(){
+  const answers=['q1','q2','q3','q4','q5','q6','q7','q8'];
+  let empty=answers.filter(id=>!document.getElementById(id).value.trim()).length;
+  const result=document.getElementById('assessmentResult');
+  if(empty){
+    result.innerHTML='<p style="color:#b45309"><strong>Please complete all 8 assessment questions.</strong></p>';
+    return;
+  }
+  result.innerHTML='<p class="score">✓ Assessment submitted on this device.</p><p>Note: This version stores the work locally. For teacher collection, connect the assessment to your Google Form or LMS.</p>';
+  localStorage.setItem('lkpd_banyuwangi_assessment_done','yes');
+  saveProgress();
+}
+document.querySelectorAll('input,textarea').forEach(e=>e.addEventListener('input',updateProgress));
+document.querySelectorAll('input[type=radio]').forEach(e=>e.addEventListener('change',updateProgress));
+loadProgress(); updateProgress();
+</script>
+</body>
+</html>
